@@ -59,25 +59,13 @@
     requestAnimationFrame(() => {
       const h = document.documentElement;
       if (prog) prog.style.transform = 'scaleX(' + (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')';
-      const vh = innerHeight;
-      words.forEach(w => {
-        const r = w.getBoundingClientRect();
-        w.classList.toggle('on', r.top < vh * 0.78);
-      });
       ticking = false;
     });
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  /* ---------- magnetic buttons + spotlight cards ---------- */
-  if (fine) {
-    $$('.btn').forEach(b => {
-      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .22) + 'px'); b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .3) + 'px'); });
-      b.addEventListener('mouseleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
-    });
-    $$('.svc').forEach(c => c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
-    const stage = $('.stage');
-    if (stage) addEventListener('mousemove', e => { stage.style.setProperty('--px', (e.clientX / innerWidth - .5).toFixed(3)); stage.style.setProperty('--py', (e.clientY / innerHeight - .5).toFixed(3)); });
+  if (words.length) {
+    const wio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: '0px 0px -22% 0px' });
+    words.forEach(w => wio.observe(w));
   }
 
   /* ---------- mobile menu + dropdown ---------- */

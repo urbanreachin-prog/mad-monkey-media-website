@@ -509,3 +509,19 @@ main,.foot{overflow-x:clip}
 /* hero phones: no play button; "Brand films" chip sits lower */
 .ph .rl .pl{display:none}
 .ch2{bottom:14px}
+
+/* performance: lighter motion */
+body::after{display:none}
+.hero::before{animation:none}
+.o2{animation:none}
+.ico::after{animation:none}
+.rl::before{animation:none}
+.rl .pl::before{animation:none}
+.rl .eq u{animation:none;height:12px}
+.rl .cap i::after{animation:none;width:100%}
+.ph{transition:none}
+.ph.a,.ph.b{animation:fl2 7s ease-in-out infinite}
+.ph.b{animation-delay:-3s}
+@keyframes fl2{50%{translate:0 -14px}}
+.svc::before{display:none}
+.stmt .w{transition:opacity .2s}
