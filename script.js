@@ -9,21 +9,8 @@
   const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- preloader (first visit per session only) ---------- */
-  const pre = $('.pre');
-  let seen = false;
-  try { seen = sessionStorage.getItem('mm-seen') === '1'; } catch (e) {}
-  const start = () => { document.body.classList.add('ready'); setTimeout(reveal, 150); };
-  if (pre && !seen && !reduce) {
-    const num = $('.pre-num', pre), bar = $('.pre-bar i', pre);
-    let v = 0;
-    const t = setInterval(() => {
-      v += Math.ceil(Math.random() * 9);
-      if (v >= 100) { v = 100; clearInterval(t); setTimeout(() => { pre.classList.add('done'); start(); }, 260); }
-      num.textContent = v; bar.style.width = v + '%';
-    }, 40);
-    try { sessionStorage.setItem('mm-seen', '1'); } catch (e) {}
-    setTimeout(() => { pre.classList.add('done'); start(); }, 4200); // failsafe
-  } else { if (pre) pre.style.display = 'none'; start(); }
+  const start = () => { document.body.classList.add('ready'); setTimeout(reveal, 50); };
+  start();
 
   /* ---------- reveal on scroll ---------- */
   let io;
@@ -81,15 +68,6 @@
     });
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  /* ---------- cursor ---------- */
-  if (fine && !reduce) {
-    const ring = $('.cur'), dot = $('.cur-d');
-    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-    addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`; });
-    (function loop() { rx += (x - rx) * .16; ry += (y - ry) * .16; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
-    document.addEventListener('mouseover', e => ring.classList.toggle('hot', !!e.target.closest('a,button,.card,.svc,summary,.hdl')));
-  }
 
   /* ---------- magnetic buttons + spotlight cards ---------- */
   if (fine) {

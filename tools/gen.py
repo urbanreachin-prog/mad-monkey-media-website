@@ -92,8 +92,7 @@ def shell(title, desc, active, body):
 %(sprite)s
 <div class="progress"></div>
 <div class="curtain"></div>
-<div class="pre"><div class="pre-in"><div class="pre-num">0</div><div class="pre-bar"><i></i></div><small>Mad Monkey Media</small></div></div>
-<div class="cur"></div><div class="cur-d"></div>
+
 
 <header class="nav"><div class="wrap nav-in">
   <a href="index.html" class="brand"><span class="mark"><img src="assets/images/logo.png" alt="" onerror="this.remove()"><b>MM</b></span><span>MAD MONKEY MEDIA</span></a>
