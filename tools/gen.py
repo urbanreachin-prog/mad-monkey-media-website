@@ -188,7 +188,7 @@ home = '''
       <h1 class="split">%(h1)s</h1>
       <div class="rate" data-r style="--dl:.4s"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>%(score)s</b><i></i><span>%(rlabel)s</span></div>
       <p class="lead" data-r style="--dl:.5s">%(lead)s</p>
-      <div class="row" data-r style="--dl:.65s"><a class="btn btn-i" href="%(wa)s" target="_blank" rel="noopener">Start a project</a><a class="btn btn-o" href="portfolio.html">See our work</a></div>
+      <div class="row" data-r style="--dl:.65s"><a class="btn btn-i" href="%(wa)s" target="_blank" rel="noopener">Start a project</a><button type="button" class="btn btn-o" data-showreel="%(showreel)s">&#9654;&nbsp; Watch showreel</button><a class="btn btn-o" href="portfolio.html">See our work</a></div>
     </div>
     <div class="stage">
       <div class="ph a"><div class="scr">%(r1)s</div></div>
@@ -265,6 +265,7 @@ home = '''
 </div></section>
 
 %(cta)s
+<div class="lbx" id="lbx"><button aria-label="Close">&times;</button><video controls playsinline></video></div>
 ''' % dict(
     eyebrow=t(H["eyebrow"]), h1=Lx(H["h1"]), score=t(H["rating"]["score"]), rlabel=t(H["rating"]["label"]), lead=t(H["lead"]), wa=WA,
     r1=reel("", t(hr[0]["tag"]), t(hr[0]["title"]), u(hr[0]["video"]), True, u(hr[0].get("poster")) or None),
@@ -273,7 +274,7 @@ home = '''
     ring=t(H["badge"]["ring"]), big=t(H["badge"]["big"]),
     mq1=marq(H["marquee_top"]), mq2=marq(H["marquee_mid"]), stmt=t(H["statement"]),
     h_svc=Lx(H["services"]["h"]), svc_lead=t(H["services"]["lead"]), svc=svc_cards,
-    h_work=Lx(H["work"]["h"]), cards=work_cards, stats=stats(STATS),
+    showreel=attr(u(hr[0]["video"])), h_work=Lx(H["work"]["h"]), cards=work_cards, stats=stats(STATS),
     h_gr=Lx(H["grade"]["h"]), gr_text=t(H["grade"]["text"]), gr_list=bullets(H["grade"]["bullets"]), after=u(H["grade"]["after"]), before=u(H["grade"]["before"]),
     h_pr=Lx(H["process"]["h"]), pr_lead=t(H["process"]["lead"]), stack=stack,
     h_why=Lx(H["why"]["h"]), bad_t=t(H["why"]["bad_title"]), bad=bullets(H["why"]["bad"]), good_t=t(H["why"]["good_title"]), good=bullets(H["why"]["good"]), feats=feats,

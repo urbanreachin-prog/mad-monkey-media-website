@@ -170,10 +170,9 @@
   if (lbx) {
     const v = $('video', lbx);
     const close = () => { lbx.classList.remove('open'); v.pause(); v.removeAttribute('src'); v.load(); };
-    $$('.pg .card').forEach(c => c.addEventListener('click', () => {
-      const src = c.dataset.video;
-      v.muted = false; v.setAttribute('playsinline', ''); v.src = src; lbx.classList.add('open'); v.play().catch(() => {});
-    }));
+    const openLb = src => { v.muted = false; v.setAttribute('playsinline', ''); v.src = src; lbx.classList.add('open'); v.play().catch(() => {}); };
+    $$('.pg .card').forEach(c => c.addEventListener('click', () => openLb(c.dataset.video)));
+    $$('[data-showreel]').forEach(b => b.addEventListener('click', () => openLb(b.dataset.showreel)));
     $('button', lbx).addEventListener('click', close);
     lbx.addEventListener('click', e => { if (e.target === lbx) close(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
