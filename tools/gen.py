@@ -181,6 +181,7 @@ hr = H["hero_reels"]
 feats = "".join('<div class="feat" data-r%s>%s<h3>%s</h3><p>%s</p></div>' % ((' style="--dl:.%ds"' % i) if i else "", ico(f["icon"]), t(f["title"]), t(f["text"])) for i, f in enumerate(H["why"]["features"]))
 home = '''
 <section class="hero">
+  <canvas class="waves" aria-hidden="true"></canvas>
   <div class="orb o1"></div><div class="orb o2"></div>
   <div class="wrap hero-grid">
     <div>

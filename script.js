@@ -68,6 +68,49 @@
     words.forEach(w => wio.observe(w));
   }
 
+  /* ---------- hero glow waves (animated on desktop, one still frame elsewhere) ---------- */
+  (function () {
+    const cv = $('.waves'); if (!cv) return;
+    const cx = cv.getContext('2d'); if (!cx) return;
+    const N = 6; let W = 0, H = 0, t = 0, run = false, last = 0;
+    const size = () => { const r = cv.getBoundingClientRect(); const k = .6; W = cv.width = Math.max(300, Math.round(r.width * k)); H = cv.height = Math.max(200, Math.round(r.height * k)); };
+    const draw = () => {
+      cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter'; cx.lineCap = 'round';
+      const fx = W * .42;
+      for (let i = 0; i < N; i++) {
+        const o = i - (N - 1) / 2;
+        for (const [lw, al] of [[16, .07], [6, .18], [1.8, .85]]) {
+          cx.beginPath();
+          for (let x = 0; x <= W; x += 10) {
+            const u = x / W, spread = Math.abs(x - fx) / W;
+            const c = H * (.52 + .2 * Math.sin(u * 3.2 + t * .5) * (.35 + u) + .06 * Math.sin(u * 7 - t * .8));
+            const y = c + o * (5 + spread * H * .5) * Math.sin(u * 2.4 + t * .35 + i * .6 + 1.2);
+            x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+          }
+          const g = cx.createLinearGradient(0, 0, W, 0);
+          g.addColorStop(0, 'rgba(255,240,220,0)'); g.addColorStop(.45, 'rgba(255,200,170,' + al + ')'); g.addColorStop(.75, 'rgba(255,240,220,' + al * 1.6 + ')'); g.addColorStop(1, 'rgba(224,65,76,' + al + ')');
+          cx.strokeStyle = g; cx.lineWidth = lw * (.6 + i % 3 * .25); cx.stroke();
+        }
+      }
+    };
+    const loop = n => { if (!run) return; requestAnimationFrame(loop); if (n - last < 33) return; last = n; t += .033; draw(); };
+    size(); draw();
+    addEventListener('resize', () => { size(); draw(); });
+    if (fine && !reduce && innerWidth >= 900) {
+      new IntersectionObserver(es => { run = es[0].isIntersecting && !document.hidden; if (run) requestAnimationFrame(loop); }, { threshold: 0 }).observe(cv);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) run = false; });
+    }
+  })();
+
+  /* ---------- closing CTA grows to full width on scroll ---------- */
+  (function () {
+    const c = $('.cta'); if (!c || reduce) return;
+    let tk = false;
+    const upd = () => { tk = false; const r = c.getBoundingClientRect(), vh = innerHeight; c.style.setProperty('--grow', Math.max(0, Math.min(1, (vh - r.top) / (vh * .95))).toFixed(3)); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  })();
+
   /* ---------- mobile menu + dropdown ---------- */
   const burger = $('#burger'), links = $('#links');
   if (burger) {
