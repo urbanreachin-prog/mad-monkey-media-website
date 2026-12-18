@@ -191,5 +191,18 @@
     "title": "Services | Mad Monkey Media",
     "description": "Reels, brand films, content production, Meta ads, UGC ads, personal branding, podcast edits and motion graphics from Mad Monkey Media."
   },
-  "wall": []
+  "wall": [
+    {
+      "img": "/assets/wall/wall-1.jpg"
+    },
+    {
+      "img": "/assets/wall/wall-2.jpg"
+    },
+    {
+      "img": "/assets/wall/wall-3.jpg"
+    },
+    {
+      "img": "/assets/wall/wall-4.jpg"
+    }
+  ]
 }

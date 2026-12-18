@@ -582,7 +582,7 @@ body::after{display:none}
 .wcol{display:flex;flex-direction:column;gap:20px;width:230px;flex:none;margin-top:-60px;transform:rotate(-6deg);animation:wdrift 46s ease-in-out infinite alternate}
 .wcol:nth-child(2){margin-top:-200px;animation-duration:58s;animation-direction:alternate-reverse}
 .wcol:nth-child(3){margin-top:-10px;animation-duration:52s}
-.wall img{width:100%;border-radius:18px;opacity:.15;border:1px solid rgba(255,240,220,.35);filter:saturate(.85);display:block}
+.wall img{width:100%;border-radius:18px;opacity:.18;border:1px solid rgba(255,240,220,.35);filter:saturate(.85);display:block}
 @keyframes wdrift{from{translate:0 0}to{translate:0 -90px}}
 @media (max-width:760px){.wall{opacity:.7}.wcol{width:150px}.wcol:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){.wcol{animation:none}}
