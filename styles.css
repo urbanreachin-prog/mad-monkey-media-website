@@ -574,3 +574,15 @@ body::after{display:none}
 .fr{flex:1 1 0}.fr.fbig{flex:1.2 1 0}
 @media (max-width:600px){.win{padding:12px 12px 14px}.fr{aspect-ratio:9/14}.trk em{width:22px}.ruler{padding-left:28px}.phd{left:28px}}
 @media (max-width:600px){.proof{display:grid;grid-template-columns:1fr 1fr;width:100%}.proof div{border-right:0;border-bottom:1px solid rgba(255,240,220,.18)}.proof div:nth-child(odd){border-right:1px solid rgba(255,240,220,.18)}.proof div:nth-last-child(-n+2){border-bottom:0}}
+
+/* faint wall of grown accounts behind the services hero */
+.wall{position:absolute;inset:0;z-index:0;display:flex;gap:22px;justify-content:flex-end;padding-right:2%;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 24%,#000 58%),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 24%,#000 58%),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect}
+.wcol{display:flex;flex-direction:column;gap:20px;width:230px;flex:none;margin-top:-60px;transform:rotate(-6deg);animation:wdrift 46s ease-in-out infinite alternate}
+.wcol:nth-child(2){margin-top:-200px;animation-duration:58s;animation-direction:alternate-reverse}
+.wcol:nth-child(3){margin-top:-10px;animation-duration:52s}
+.wall img{width:100%;border-radius:18px;opacity:.15;border:1px solid rgba(255,240,220,.35);filter:saturate(.85);display:block}
+@keyframes wdrift{from{translate:0 0}to{translate:0 -90px}}
+@media (max-width:760px){.wall{opacity:.7}.wcol{width:150px}.wcol:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.wcol{animation:none}}

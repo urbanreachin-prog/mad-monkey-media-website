@@ -305,7 +305,14 @@ for i, s in enumerate(SERVICES):
         s["id"], i + 1, '<span class="flag">FLAGSHIP</span><br>' if s.get("flag") else "", ico(s["icon"], "lg"), t(s["name"]), t(s["tag"]), s["name"].replace(" ", "%20"),
         t(s["long"]), bullets(s["inc"]), "".join("<span>%s</span>" % t(b) for b in s["best"]))
 combos = '<div class="aud">\n' + "\n".join(card_list(S["combos"])) + '</div>'
-services = hero_inner("Services", Lx(S["h"]), t(S["lead"]), chips) + \
+def wall_html(items):
+    imgs = [u(i["img"]) for i in items if i.get("img")]
+    if not imgs: return ""
+    while len(imgs) < 6: imgs = imgs + imgs
+    cols = [imgs[c::3] for c in range(3)]
+    return '<div class="wall" aria-hidden="true">%s</div>' % "".join('<div class="wcol">%s</div>' % "".join('<img src="%s" alt="" decoding="async">' % attr(i) for i in col) for col in cols)
+_wall = wall_html(S.get("wall", []))
+services = hero_inner("Services", Lx(S["h"]), t(S["lead"]), chips).replace('<section class="ph-hero">', '<section class="ph-hero">' + _wall, 1) + \
  '<section class="sec deep" style="padding-top:90px"><div class="wrap">%s</div></section>' % blocks + \
  '<section class="sec light"><div class="wrap"><div class="sh"><div><span class="eyebrow" style="color:var(--wine)">Starting points</span><h2 class="split" style="color:var(--wine)">%s</h2></div><p class="lead" data-r>%s</p></div>%s</div></section>' % (Lx(S["combos_h"]), t(S["combos_lead"]), combos) + \
  cta(Lx(S["cta_h"]), t(S["cta_p"]))

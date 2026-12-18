@@ -54,6 +54,7 @@ page("Home page", "home", [
 page("Portfolio page", "portfolio", [lines(), tx("lead", "Intro text"), reels("items", "Videos (drag to reorder, the top one shows first)"), lines("cta_h", "Bottom headline"), tx("cta_p", "Bottom text"), seo])
 
 page("Services page", "services", [lines(), tx("lead", "Intro text"),
+ lst("wall", "Faint background screenshots (accounts we grew)", [img("img", "Screenshot", req=True)], summary="Screenshot"),
  lst("items", "Services (drag to reorder)", [s("id", "ID (used in links, avoid changing)"), s("name", "Name"), icon(), b("flag", "Show FLAGSHIP badge"), s("tag", "One-line tagline"), tx("short", "Short description (home page card)"), tx("long", "Long description"), strs("inc", "What is included"), strs("best", "Best for")], summary="{{fields.name}}"),
  lines("combos_h", "Starting points headline"), tx("combos_lead", "Starting points intro"),
  lst("combos", "Starting point cards", [s("title", "Title"), tx("text", "Text"), strs("bullets", "Bullet points")], summary="{{fields.title}}"),
@@ -82,7 +83,7 @@ SECTIONS = {
           ("Big statement", ["statement"], ".stmt"), ("Services intro", ["services"], "#services"), ("Work slider", ["work"], "#work"), ("Colour grading", ["grade"], ".grade"),
           ("How it works", ["process"], "#process"), ("Why us", ["why"], ".vs"), ("Who we work with", ["audience"], ".aud"), ("FAQ headline", ["faq_h"], ".faq"), ("Bottom call-to-action", ["cta_h"], ".cta"), ("Search and tab title", ["seo"], None)],
  "portfolio": [("Top of the page", ["h", "lead"], ".ph-hero"), ("Videos", ["items"], ".pg"), ("Bottom call-to-action", ["cta_h", "cta_p"], ".cta"), ("Search and tab title", ["seo"], None)],
- "services": [("Top of the page", ["h", "lead"], ".ph-hero"), ("Services", ["items"], ".sb"), ("Starting points", ["combos_h", "combos_lead", "combos"], ".aud"), ("Bottom call-to-action", ["cta_h", "cta_p"], ".cta"), ("Search and tab title", ["seo"], None)],
+ "services": [("Top of the page", ["h", "lead", "wall"], ".ph-hero"), ("Services", ["items"], ".sb"), ("Starting points", ["combos_h", "combos_lead", "combos"], ".aud"), ("Bottom call-to-action", ["cta_h", "cta_p"], ".cta"), ("Search and tab title", ["seo"], None)],
  "about": [("Top of the page", ["h", "lead"], ".ph-hero"), ("Our story", ["story_h", "story"], ".two"), ("What we believe", ["values_h", "values"], ".vals"), ("How a project runs", ["process_h", "process_lead", "timeline"], ".tl"), ("Bottom call-to-action", ["cta_h", "cta_p"], ".cta"), ("Search and tab title", ["seo"], None)],
  "careers": [("Top of the page", ["h", "lead"], ".ph-hero"), ("Why join us", ["why_h", "why"], ".feats"), ("Open roles", ["roles_h", "roles_lead", "roles"], ".roles"), ("Apply section", ["apply_h", "apply_text"], "#apply"), ("Search and tab title", ["seo"], None)],
  "contact": [("Top of the page", ["h", "lead"], ".ph-hero"), ("Contact boxes", ["whatsapp_note", "call_note", "where", "where_note", "next_title", "next"], ".cinfo"), ("FAQ headline", ["faq_h"], ".faq"), ("Search and tab title", ["seo"], None)],
