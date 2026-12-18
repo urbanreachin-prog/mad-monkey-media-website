@@ -546,3 +546,4 @@ body::after{display:none}
 .cta .btn-i{background:var(--wine);color:var(--ivory);box-shadow:0 14px 40px rgba(121,11,19,.35)}
 .cta .btn-o{border-color:var(--wine);color:var(--wine)}
 .cta .btn-o:hover{background:var(--wine);color:var(--ivory)}
+@media (max-width:600px){.hero .eyebrow{font-size:10px;letter-spacing:.08em;padding:7px 12px}}
