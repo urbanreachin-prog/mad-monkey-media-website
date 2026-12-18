@@ -1,4 +1,4 @@
-import os, sys, json, html
+import os, sys, json, html, re, math
 OUT = sys.argv[1]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def load(n):
@@ -179,25 +179,41 @@ work_cards = "".join('<article class="card">%s</article>' % rl(c) for c in H["wo
 stack = "".join('<div class="pstep" style="--i:%d"><div class="big">%s</div><div><h3>%s</h3><p>%s</p></div>%s</div>' % (i, t(s["n"]), t(s["title"]), t(s["text"]), ico(s["icon"], "lg")) for i, s in enumerate(H["process"]["steps"]))
 hr = H["hero_reels"]
 feats = "".join('<div class="feat" data-r%s>%s<h3>%s</h3><p>%s</p></div>' % ((' style="--dl:.%ds"' % i) if i else "", ico(f["icon"]), t(f["title"]), t(f["text"])) for i, f in enumerate(H["why"]["features"]))
+def poster_of(v):
+    m = re.search(r"reel-(\d+)\.mp4", v or "")
+    return "assets/images/reel-%s.jpg" % m.group(1) if m else ""
+_ed = H["editor"]
+_posts = [poster_of(c.get("video")) for c in H["work"]["cards"]] + [poster_of(r.get("video")) for r in H["hero_reels"]]
+_posts = [p for p in _posts if p] or ["assets/images/reel-1.jpg"]
+def _clips(names, widths, off):
+    return "".join('<div class="c" data-n="%s" style="width:%d%%;background-image:url(%s)"></div>' % (t(n), widths[i % 3], _posts[(off + i) % len(_posts)]) for i, n in enumerate(names[:3]))
+_wf = "".join('<u style="height:%dpx"></u>' % (5 + abs(math.sin(i * .7) * math.cos(i * .21)) * 22) for i in range(96))
+EDITOR = (
+ '<div class="fl f1">%s</div><div class="fl f2">%s</div>' % (t(_ed["chips"][0]), t(_ed["chips"][1])) +
+ '<div class="win"><div class="wbar"><u></u><u></u><u></u><span>%s</span><span class="rec">&#9679; %s</span></div>' % (t(_ed["file"]).upper(), t(_ed["status"]).upper()) +
+ '<div class="prev"><div class="fr fbig"><div class="scr">%s</div></div><div class="fr"><div class="scr">%s</div></div><div class="side">%s</div></div>' % (
+   reel("", t(hr[0]["tag"]), t(hr[0]["title"]), u(hr[0]["video"]), True, u(hr[0].get("poster")) or None),
+   reel("v2", t(hr[1]["tag"]), t(hr[1]["title"]), u(hr[1]["video"]), True, u(hr[1].get("poster")) or None),
+   "".join('<div class="wc"><small>%s</small><b>%s</b></div>' % (t(c["label"]), t(c["text"])) for c in _ed["cards"])) +
+ '<div class="etl"><div class="ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div>'
+ '<div class="trk"><em>V2</em>%s</div><div class="trk"><em>V1</em>%s</div><div class="trk"><em>A1</em><div class="wf">%s</div></div>'
+ '<div class="phd"><span class="tc">00:00:00:00</span></div></div></div>' % (_clips(_ed["v2"], (18, 30, 22), 0), _clips(_ed["v1"], (34, 26, 14), 3), _wf))
+PROOF = "".join('<div><b>%s</b><span>%s</span></div>' % (t(x["n"]), t(x["l"])) for x in H["proof"])
+
 home = '''
 <section class="hero">
-  <div class="orb o1"></div><div class="orb o2"></div>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow" data-r>%(eyebrow)s</span>
       <h1 class="split">%(h1)s</h1>
-      <div class="rate" data-r style="--dl:.4s"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>%(score)s</b><i></i><span>%(rlabel)s</span></div>
-      <p class="lead" data-r style="--dl:.5s">%(lead)s</p>
-      <div class="row" data-r style="--dl:.65s"><a class="btn btn-i" href="%(wa)s" target="_blank" rel="noopener">Start a project</a><button type="button" class="btn btn-o" data-showreel="%(showreel)s">&#9654;&nbsp; Watch showreel</button><a class="btn btn-o" href="portfolio.html">See our work</a></div>
+      <p class="lead" data-r style="--dl:.4s">%(lead)s</p>
+      <div class="row" data-r style="--dl:.55s"><a class="btn btn-i" href="%(wa)s" target="_blank" rel="noopener">Start a project</a><button type="button" class="btn btn-o" data-showreel="%(showreel)s">&#9654;&nbsp; Watch showreel</button></div>
+      <div class="proof" data-r style="--dl:.7s">%(proof)s</div>
     </div>
     <div class="stage">
-      <div class="ph a"><div class="scr">%(r1)s</div></div>
-      <div class="ph b"><div class="scr">%(r2)s</div></div>
-      %(chips)s
-      <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="cp" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><text><textPath href="#cp">%(ring)s &bull; %(ring)s &bull;</textPath></text></svg><div>%(big)s</div></div>
+      %(editor)s
     </div>
   </div>
-  <div class="scroll-cue">Scroll<i></i></div>
 </section>
 
 %(mq1)s
@@ -267,11 +283,8 @@ home = '''
 %(cta)s
 <div class="lbx" id="lbx"><button aria-label="Close">&times;</button><video controls playsinline></video></div>
 ''' % dict(
-    eyebrow=t(H["eyebrow"]), h1=Lx(H["h1"]), score=t(H["rating"]["score"]), rlabel=t(H["rating"]["label"]), lead=t(H["lead"]), wa=WA,
-    r1=reel("", t(hr[0]["tag"]), t(hr[0]["title"]), u(hr[0]["video"]), True, u(hr[0].get("poster")) or None),
-    r2=reel("v2", t(hr[1]["tag"]), t(hr[1]["title"]), u(hr[1]["video"]), True, u(hr[1].get("poster")) or None),
-    chips="".join('<span class="chip ch%d">%s</span>' % (i + 1, t(c)) for i, c in enumerate(H["chips"][:2])),
-    ring=t(H["badge"]["ring"]), big=t(H["badge"]["big"]),
+    eyebrow=t(H["eyebrow"]), h1=Lx(H["h1"]), lead=t(H["lead"]), wa=WA,
+    editor=EDITOR, proof=PROOF,
     mq1=marq(H["marquee_top"]), mq2=marq(H["marquee_mid"]), stmt=t(H["statement"]),
     h_svc=Lx(H["services"]["h"]), svc_lead=t(H["services"]["lead"]), svc=svc_cards,
     showreel=attr(u(hr[0]["video"])), h_work=Lx(H["work"]["h"]), cards=work_cards, stats=stats(STATS),

@@ -192,3 +192,12 @@
     });
   });
 })();
+
+/* editor window: timecode follows the playhead */
+(function () {
+  const tc = document.querySelector('.phd .tc'); if (!tc || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const P = 14000, T = 25;
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => { if (document.hidden) return; const k = (performance.now() % P) / P * T; tc.textContent = '00:' + pad(Math.floor(k)) + ':' + pad(Math.floor((k % 1) * 24)); };
+  setInterval(tick, 120);
+})();

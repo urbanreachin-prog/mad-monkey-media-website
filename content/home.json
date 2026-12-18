@@ -1,15 +1,11 @@
 {
   "eyebrow": "Video studio · USA · Vietnam · India",
   "h1": [
-    "We make brands",
-    "*impossible* to",
-    "scroll past."
+    "Reels that turn",
+    "*views* into",
+    "customers."
   ],
-  "rating": {
-    "score": "4.9",
-    "label": "Loved by 650+ customers"
-  },
-  "lead": "Mad Monkey Media makes reels, brand films and ads for showrooms, brands and creators, so more people notice you, trust you and get in touch.",
+  "lead": "Reels, brand films and ads for showrooms, brands and creators. One team plans, shoots, edits and runs your ads.",
   "hero_reels": [
     {
       "tag": "Showreel",
@@ -24,14 +20,6 @@
       "poster": "/assets/images/reel-2.jpg"
     }
   ],
-  "chips": [
-    "Reels",
-    "Brand films"
-  ],
-  "badge": {
-    "big": "1.3B",
-    "ring": "1.3 billion views generated"
-  },
   "marquee_top": [
     "Reels",
     "Brand films",
@@ -229,5 +217,55 @@
   "seo": {
     "title": "Mad Monkey Media | Video Production Studio",
     "description": "Mad Monkey Media is a video production studio serving brands in India, the USA and Vietnam. Reels, brand films and ads for showrooms, brands and creators."
+  },
+  "proof": [
+    {
+      "n": "4.9 ★",
+      "l": "Rating"
+    },
+    {
+      "n": "650+",
+      "l": "Customers"
+    },
+    {
+      "n": "1.3B",
+      "l": "Views generated"
+    },
+    {
+      "n": "24-48h",
+      "l": "First cut"
+    }
+  ],
+  "editor": {
+    "file": "showreel.mm",
+    "status": "Ready to post",
+    "chips": [
+      "Hook",
+      "Grade"
+    ],
+    "cards": [
+      {
+        "label": "Views generated",
+        "text": "1.3 billion+"
+      },
+      {
+        "label": "Delivery",
+        "text": "First cut in 24-48 hours"
+      },
+      {
+        "label": "Formats",
+        "text": "Reels · Films · Ads"
+      }
+    ],
+    "v2": [
+      "Hook",
+      "Brand story",
+      "Offer"
+    ],
+    "v1": [
+      "B-roll",
+      "Grade",
+      "CTA"
+    ]
   }
 }

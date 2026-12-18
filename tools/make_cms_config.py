@@ -34,11 +34,12 @@ def page(label, name, fields):
 
 page("Home page", "home", [
  s("eyebrow", "Small text above the headline"), lines("h1", "Main headline"),
- obj("rating", "Rating pill", [s("score", "Score"), s("label", "Text")]),
  tx("lead", "Intro paragraph"),
- lst("hero_reels", "Hero phones (the 2 phones at the top)", [s("tag", "Small label on the phone"), s("title", "Title on the phone"), vid(), img("poster", "Cover image (optional)")], summary="{{fields.title}}", min=2, max=2),
- strs("chips", "Floating labels near the phones", max=2),
- obj("badge", "Round badge", [s("big", "Big text, e.g. 1.3B"), s("ring", "Text that rotates around it")]),
+ lst("hero_reels", "The 2 videos in the editor window", [s("tag", "Small label on the video"), s("title", "Title on the video"), vid(), img("poster", "Cover image (optional)")], summary="{{fields.title}}", min=2, max=2),
+ lst("proof", "Proof strip under the buttons", [s("n", "Big number, e.g. 650+"), s("l", "Label")], summary="{{fields.n}} {{fields.l}}", min=2, max=4),
+ obj("editor", "Editor window on the right", [s("file", "File name in the title bar"), s("status", "Status text (top right)"), strs("chips", "Two floating labels", max=2),
+   lst("cards", "Three small cards", [s("label", "Small label"), s("text", "Text")], summary="{{fields.label}}", min=3, max=3),
+   strs("v2", "Timeline clips, top row", max=3), strs("v1", "Timeline clips, bottom row", max=3)]),
  strs("marquee_top", "Scrolling words, line 1"), strs("marquee_mid", "Scrolling words, line 2"),
  tx("statement", "Big statement paragraph", "Put a word between *stars* to make it italic."),
  obj("services", "Services section", [lines(), tx("lead", "Intro text")]),
@@ -77,7 +78,7 @@ page("Site settings (phone, stats, FAQ)", "site", [
  lst("faq", "FAQ (drag to reorder)", [s("q", "Question"), tx("a", "Answer"), b("home", "Show on the home page", True), b("contact", "Show on the contact page")], summary="{{fields.q}}")])
 
 SECTIONS = {
- "home": [("Top of the page", ["eyebrow", "h1", "rating", "lead", "chips", "badge"], ".hero"), ("Hero phones", ["hero_reels"], ".hero .stage"), ("Scrolling words", ["marquee_top", "marquee_mid"], ".mq"),
+ "home": [("Top of the page", ["eyebrow", "h1", "lead", "proof"], ".hero"), ("Editor window", ["editor", "hero_reels"], ".hero .stage"), ("Scrolling words", ["marquee_top", "marquee_mid"], ".mq"),
           ("Big statement", ["statement"], ".stmt"), ("Services intro", ["services"], "#services"), ("Work slider", ["work"], "#work"), ("Colour grading", ["grade"], ".grade"),
           ("How it works", ["process"], "#process"), ("Why us", ["why"], ".vs"), ("Who we work with", ["audience"], ".aud"), ("FAQ headline", ["faq_h"], ".faq"), ("Bottom call-to-action", ["cta_h"], ".cta"), ("Search and tab title", ["seo"], None)],
  "portfolio": [("Top of the page", ["h", "lead"], ".ph-hero"), ("Videos", ["items"], ".pg"), ("Bottom call-to-action", ["cta_h", "cta_p"], ".cta"), ("Search and tab title", ["seo"], None)],
